@@ -1,0 +1,307 @@
+{
+  "schema_version": "1.0",
+  "accessed_date": "2026-11-29",
+  "timezone_note": "Access performed 2026-11-29 (UTC+08:00 session clock). 'accessed' on each record is that date; GitHub API timestamps are UTC as returned.",
+  "method": "Live fetches: GitHub REST API via gh CLI (repo metadata, releases, tags, commits, raw LICENSE files), curl/web_fetch of publisher and project pages, PyPI JSON API, Zenodo REST API. Figure numbers/captions were read from the publisher HTML (figure-description blocks) of each article; image pixels were NOT inspected.",
+  "verification_summary": {
+    "source_records": 29,
+    "resource_records_in_tooling_resources": 22,
+    "paper_records_in_papers_used_for_cases": 7,
+    "note_on_counts": "tooling_resources includes the Crameri 2020 paper (design-rationale source, not a map case), so 8 articles were fetched in total; 29 = 22 + 7 records.",
+    "figure_caption_checks_used_by_cases": 12,
+    "tool_license_checks": 6,
+    "paper_license_link_checks": "7 attempted; 6 found a CC BY 4.0 link, 1 (Potapov, Nature Food) not confirmed",
+    "total_verified_items": "29 source records + 12 figure/caption checks = 41"
+  },
+  "tooling_resources": [
+    {
+      "id": "kdense-sci-viz-repo",
+      "resource": "K-Dense Scientific Visualization (repository)",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "note_on_url": "Requested/legacy name K-Dense-AI/claude-scientific-skills redirects (GitHub API returned full_name K-Dense-AI/scientific-agent-skills).",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "license": "MIT (repo LICENSE.md, 'Copyright (c) 2025 K-Dense Inc.')",
+      "latest_release": "v2.72.0, published 2026-10-01T22:42:08Z",
+      "last_push": "2026-11-23T09:18:27Z (latest commit c21d13b on main, 2026-11-23T09:18:26Z)",
+      "maintenance": "Active: not archived; ~58.9k stars and 102 open issues at access time; releases cadence seen (v2.70.0 2026-09-29, v2.71.0 and v2.72.0 2026-10-01) but no release after 2026-10-01 while commits continued to 2026-11-23.",
+      "relevance_to_gis_mapping": "General Matplotlib/Seaborn/Plotly figure-integrity and export workflow; NOT a GIS/cartography resource (no map projection, cartographic generalisation, or raster/vector styling guidance verified)."
+    },
+    {
+      "id": "kdense-sci-viz-skill",
+      "resource": "K-Dense scientific-visualization skill directory",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/scientific-visualization",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "license": "SKILL.md front matter: license: MIT; metadata version 1.4; last-reviewed 2026-10-01; skill-author K-Dense Inc.",
+      "last_path_commit": "a92663a0214b3b9fa1ba6b958284ffd919c00a0c, 2026-10-01T17:15:40Z",
+      "contents_verified": "SKILL.md, assets/{color_palettes.py, nature.mplstyle, presentation.mplstyle, publication.mplstyle, publisher_profiles.json}, references/{color_palettes.md, journal_requirements.md, matplotlib_examples.md, publication_guidelines.md, sources.md}, scripts/{_common,export_plan,figure_export,image_metadata,palette_audit,style_presets,style_preview}.py",
+      "notable_text": "Its own guardrails say not to infer journal requirements and not to claim a palette/DPI makes a figure accessible or journal-compliant; its references/sources.md describes a 2026-10-01 version snapshot with Science publisher guidance flagged as a historical snapshot."
+    },
+    {
+      "id": "kdense-sci-viz-release",
+      "resource": "K-Dense release v2.72.0",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/releases/tag/v2.72.0",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "note": "Tag listed by API; release body not read."
+    },
+    {
+      "id": "scienceplots-repo",
+      "resource": "SciencePlots (repository)",
+      "url": "https://github.com/garrettj403/SciencePlots",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "license": "MIT (LICENSE: 'Copyright (c) 2018 John Garrett'); GitHub/PyPI license expression MIT",
+      "latest_release": "2.2.2, published 2026-06-23T07:54:01Z (PyPI upload 2026-06-23T07:32:49Z; requires Python >=3.8)",
+      "last_push": "2026-06-23T07:51:51Z; latest commit b9b1695 on master 2026-06-23T07:44:37Z",
+      "maintenance": "Maintained: not archived; ~9.4k stars; 19 open issues. CHANGES.md: 2.2.2 (2026-06-21) fixed Matplotlib 3.11 compatibility; 2.2.1 (2026-02-25) packaging fix; 2.2.0 (2025-11-20) added Paul Tol 'discrete-rainbow' styles.",
+      "relevance_to_gis_mapping": "Matplotlib style sheets for plots (axes, ticks, fonts, line cycles); no map/CRS functionality. CHANGES.md 2.2.0 states the ['science','no-latex'] font set was found incompatible with Cartopy, so test style stacks with the actual map backend."
+    },
+    {
+      "id": "scienceplots-pypi",
+      "resource": "SciencePlots on PyPI",
+      "url": "https://pypi.org/project/SciencePlots/",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "note": "PyPI JSON API reported version 2.2.2."
+    },
+    {
+      "id": "cmcrameri-repo",
+      "resource": "cmcrameri (Python packaging of Scientific Colour Maps)",
+      "url": "https://github.com/callumrollo/cmcrameri",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "license": "MIT text in LICENSE.txt with dual copyright (colormaps (c) 2020 Fabio Crameri; Python scripts and packaging (c) 2020 Callum Rollo). GitHub's SPDX detector reports NOASSERTION because of the combined notice; PyPI embeds the same MIT text.",
+      "latest_release": "v1.10, published 2026-08-04T09:54:08Z (PyPI uploaded 2026-08-04T09:54:49Z; requires Python >=3.7 per metadata). Release notes: dropped Python 3.7, added 3.14, 'No changes to the colourmaps'.",
+      "last_push": "2026-11-02T22:37:37Z; latest default-branch commit 87197e1, 2026-10-26T19:37:43Z",
+      "maintenance": "Active (README repostatus badge 'Active'); ~240 stars; 4 open issues; MAINTAINERS.md documents manual update from Zenodo.",
+      "version_lag_finding": "README states the package is based on Scientific colour maps version 8.0 (2023-06-14, doi 10.5281/zenodo.8035877). Upstream Zenodo concept record 1243862 resolves to version 9.0.0 published 2026-11-18, and fabiocrameri.ch lists 9.0.0 (18.11.2026). Release v1.10 (2026-08-04) predates 9.0.0; whether cmcrameri will track 9.0.0 is unverified, so record the exact package version used in each map job."
+    },
+    {
+      "id": "cmcrameri-pypi",
+      "resource": "cmcrameri on PyPI",
+      "url": "https://pypi.org/project/cmcrameri/",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "note": "PyPI JSON API reported version 1.10."
+    },
+    {
+      "id": "cmcrameri-release",
+      "resource": "cmcrameri release v1.10",
+      "url": "https://github.com/callumrollo/cmcrameri/releases/tag/v1.10",
+      "accessed": "2026-11-29",
+      "verified": true
+    },
+    {
+      "id": "scm-project-page",
+      "resource": "Scientific colour maps (Fabio Crameri project page)",
+      "url": "https://www.fabiocrameri.ch/colourmaps/",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "version_stated": "9.0.0 (18.11.2026, scm-vn9.0)",
+      "citations_listed": "Crameri (2018) Zenodo 10.5281/zenodo.1243862; Crameri (2018) GMD 11, 2541-2562, doi 10.5194/gmd-11-2541-2018; Crameri, Shephard & Heron (2020) Nat. Commun. 11, 5444, doi 10.1038/s41467-020-19160-7",
+      "claims_not_independently_tested": "Listed compatibility (QGIS, GMT, Python, etc.) and 'trusted by' logos are vendor/author statements; not tested by this verification."
+    },
+    {
+      "id": "scm-zenodo",
+      "resource": "Scientific colour maps (Zenodo concept DOI)",
+      "url": "https://doi.org/10.5281/zenodo.1243862",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "resolved_to": "Zenodo record 24343380 (doi 10.5281/zenodo.24343380), version 9.0.0, publication_date 2026-11-18, license id mit-license, access_right open, developmentStatus active (Zenodo REST API https://zenodo.org/api/records/1243862).",
+      "maintenance": "Active; maintained 'without external funding' per record notes (text truncated at read)."
+    },
+    {
+      "id": "crameri-2020-natcomm",
+      "resource": "Crameri, Shephard & Heron 2020, The misuse of colour in science communication",
+      "url": "https://www.nature.com/articles/s41467-020-19160-7",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "license": "CC BY 4.0 (creativecommons.org/licenses/by/4.0 link in page)",
+      "role": "Design-rationale source for colour-map choice. Fig. 1 (distortion illustrated with a portrait, Earth from space, and an apple) and Fig. 2 (colour-vision-deficiency and greyscale tests) were read; neither is a map, so they are not used as map cases."
+    },
+    {
+      "id": "colorbrewer-repo",
+      "resource": "ColorBrewer (axismaps/colorbrewer)",
+      "url": "https://github.com/axismaps/colorbrewer",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "license": "Apache-2.0 (LICENCE.txt, GitHub SPDX Apache-2.0). Scheme data file colorbrewer_schemes.js header: 'This product includes color specifications and designs developed by Cynthia Brewer (http://colorbrewer.org/).' Site footer: '(c) Cynthia Brewer, Mark Harrower and The Pennsylvania State University'.",
+      "latest_release": "None: GitHub releases and tags both empty.",
+      "last_push": "API pushed_at 2026-02-25T20:14:17Z (issue/branch activity), but latest commit on master is 7d135fc dated 2021-05-03T20:27:14Z; branch fix/psu-links-43 exists.",
+      "maintenance": "Low/maintenance-mode: no tagged releases; last master commit 2021-05-03; 21 open issues (API count); issue #47 opened 2026-02-25 about dead Penn State personal-site links. Stable data, not a changing dependency."
+    },
+    {
+      "id": "colorbrewer-site",
+      "resource": "ColorBrewer 2.0 web tool",
+      "url": "https://colorbrewer2.org/",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "http_status": 200,
+      "note": "Page body credits Axis Maps and Penn State copyright. https://colorbrewer2.org/learnmore/ returned 404 (directory URL only); individual files under learnmore/ exist per repo listing."
+    },
+    {
+      "id": "colorbrewer-credits",
+      "resource": "ColorBrewer credits page",
+      "url": "https://colorbrewer2.org/learnmore/credits.html",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "key_text": "Original ColorBrewer v1.0 funded by NSF Digital Government 2001-02 at the GeoVISTA Center, Penn State; v2.0 built by Axis Maps in 2009 and updated in 2013; 'provided as is'; 'All material copyright 2002-13'."
+    },
+    {
+      "id": "colorbrewer-downloads",
+      "resource": "ColorBrewer downloads page",
+      "url": "https://colorbrewer2.org/learnmore/downloads.html",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "key_text": "States 165 colour schemes in master files (Excel, CSS, JSON, JS; CartoCSS via mapbox/colorbrewer-carto). The linked Excel master points to an old personal.psu.edu URL that was not followed (see limitations)."
+    },
+    {
+      "id": "cfg-repo",
+      "resource": "Color for Geoscience / GeoPalettes (dominicroye/color-for-geoscience)",
+      "url": "https://github.com/dominicroye/color-for-geoscience",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "license": "GitHub API license: null (no LICENSE file; root contains .github, README.md, app). README badge and License section state original content is CC BY 4.0; third-party palettes keep original licences (MIT Crameri, Apache-2.0 ECMWF, BSD-3-Clause pysteps).",
+      "latest_release": "None: no GitHub releases or tags. README badge/changelog name v1.3.0 (informal versioning).",
+      "last_push": "2026-03-25T08:41:53Z; latest commit b5e1716 'Add load_palette function Python and update README'.",
+      "maintenance": "Young, community-style project: created 2025-08-07, ~66 stars, 0 open issues, last commit about 8 months before access, 61 palettes per merged PR #4 title (README initial release says 50). Palette suitability flags (CVD, uniformity) are self-computed from stored control points (CIELAB dE76), not independently validated.",
+      "caution": "Not a peer-reviewed resource; no CHANGELOG.md file at root (changelog is inside README). CC BY 4.0 on a repo without a LICENSE file is an author statement in README only."
+    },
+    {
+      "id": "cfg-readme",
+      "resource": "Color for Geoscience README (license, changelog, removal notes)",
+      "url": "https://github.com/dominicroye/color-for-geoscience/blob/main/README.md",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "notable": "v1.3.0 removed palettes it judged non-uniform/non-CVD-safe (e.g., ECMWF rainbow sets, NDVI Green, Terrain Natural, two hypsometric palettes); recommends Crameri Vik/Broc for anomalies. These are the maintainer's judgements."
+    },
+    {
+      "id": "cfg-site",
+      "resource": "GeoPalettes interactive explorer (GitHub Pages)",
+      "url": "https://dominicroye.github.io/color-for-geoscience/",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "http_status": 200
+    },
+    {
+      "id": "kdense-license-file",
+      "resource": "K-Dense LICENSE.md",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/LICENSE.md",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "note": "MIT text, Copyright (c) 2025 K-Dense Inc."
+    },
+    {
+      "id": "scienceplots-license-file",
+      "resource": "SciencePlots LICENSE",
+      "url": "https://github.com/garrettj403/SciencePlots/blob/master/LICENSE",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "note": "MIT; Copyright (c) 2018 John Garrett. Header lines read; remainder of file assumed to be standard MIT text (GitHub/PyPI report MIT)."
+    },
+    {
+      "id": "cmcrameri-license-file",
+      "resource": "cmcrameri LICENSE.txt",
+      "url": "https://github.com/callumrollo/cmcrameri/blob/main/LICENSE.txt",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "note": "Full MIT text read, dual copyright."
+    },
+    {
+      "id": "colorbrewer-license-file",
+      "resource": "ColorBrewer LICENCE.txt",
+      "url": "https://github.com/axismaps/colorbrewer/blob/master/LICENCE.txt",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "note": "Apache License 2.0 (opening definitions read). The tail/appendix of the file was not read because that request timed out."
+    }
+  ],
+  "papers_used_for_cases": [
+    {
+      "id": "paper-gdemm2024",
+      "citation": "GDEMM2024: Global Digital Elevation Merged Model 2024 for surface, bedrock, ice thickness, and land-type masks. Scientific Data (published 2024-10-04).",
+      "url": "https://www.nature.com/articles/s41597-024-03920-x",
+      "doi": "10.1038/s41597-024-03920-x",
+      "license": "CC BY 4.0",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "figures_read": ["Fig. 1", "Fig. 2", "Fig. 3", "Fig. 4", "Fig. 5", "Fig. 6", "Fig. 7"]
+    },
+    {
+      "id": "paper-geomap",
+      "citation": "Cox, S.C., Smith Lyttle, B., Elkind, S. et al. A continent-wide detailed geological map dataset of Antarctica. Scientific Data 10, 250 (2023).",
+      "url": "https://www.nature.com/articles/s41597-023-02152-9",
+      "doi": "10.1038/s41597-023-02152-9",
+      "license": "CC BY 4.0",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "figures_read": ["Fig. 1", "Fig. 2", "Fig. 3", "Fig. 4", "Fig. 5"],
+      "note": "Citation string corroborated by the PANGAEA dataset record (doi.pangaea.de/10.1594/PANGAEA.951482) surfaced in search; the PANGAEA page itself was not fetched."
+    },
+    {
+      "id": "paper-stanimirova-glance",
+      "citation": "Stanimirova, R. et al. A global land cover training dataset from 1984 to 2020. Scientific Data (published 2023-12-07).",
+      "url": "https://www.nature.com/articles/s41597-023-02798-5",
+      "doi": "10.1038/s41597-023-02798-5",
+      "license": "CC BY 4.0",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "figures_read": ["Fig. 1", "Fig. 2", "Fig. 3", "Fig. 4", "Fig. 5", "Fig. 6"]
+    },
+    {
+      "id": "paper-dynamic-world",
+      "citation": "Brown, C.F. et al. Dynamic World, Near real-time global 10 m land use land cover mapping. Scientific Data 9, 251 (2022; published 2022-06-09).",
+      "url": "https://www.nature.com/articles/s41597-022-01307-4",
+      "doi": "10.1038/s41597-022-01307-4",
+      "license": "CC BY 4.0",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "figures_read": ["Fig. 1", "Fig. 2", "Fig. 3", "Fig. 4", "Fig. 5", "Fig. 6", "Fig. 7"],
+      "note": "Volume/article number 9, 251 is from the author's knowledge of the journal record and was not confirmed in the fetched HTML extract; DOI and title/date are verified."
+    },
+    {
+      "id": "paper-hydroatlas",
+      "citation": "Linke, S. et al. Global hydro-environmental sub-basin and river reach characteristics at high spatial resolution. Scientific Data 6, 283 (2019; published 2019-12-09).",
+      "url": "https://www.nature.com/articles/s41597-019-0300-6",
+      "doi": "10.1038/s41597-019-0300-6",
+      "license": "CC BY 4.0",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "figures_read": ["Fig. 1", "Fig. 2", "Fig. 3", "Fig. 4", "Fig. 5"],
+      "note": "Volume/article number 6, 283 not confirmed in the fetched HTML extract; DOI, title, and date are verified."
+    },
+    {
+      "id": "paper-potapov-cropland",
+      "citation": "Potapov, P. et al. Global maps of cropland extent and change show accelerated cropland expansion in the twenty-first century. Nature Food (online 2021-12-23).",
+      "url": "https://www.nature.com/articles/s43016-021-00429-z",
+      "doi": "10.1038/s43016-021-00429-z",
+      "license": "CC BY 4.0 is NOT confirmed for this article (license link not extracted); treat reuse terms as unverified and do not reproduce figures.",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "figures_read": ["Fig. 1", "Fig. 2", "Fig. 3"]
+    },
+    {
+      "id": "paper-surface-water-transitions",
+      "citation": "Surface Water Transitions 1984-2022: A Global Dataset at Annual Resolution. Scientific Data (published 2025-10-31).",
+      "url": "https://www.nature.com/articles/s41597-025-06013-5",
+      "doi": "10.1038/s41597-025-06013-5",
+      "license": "CC BY 4.0",
+      "accessed": "2026-11-29",
+      "verified": true,
+      "figures_read": ["Fig. 1", "Fig. 2", "Fig. 3", "Fig. 4", "Fig. 5", "Fig. 6", "Fig. 7"]
+    }
+  ],
+  "verification_limitations": [
+    "The catalogue's caption observations were checked against publisher HTML. A separate qualitative inspection of six publisher-hosted images is documented in visual-observations.json; it does not establish exact colours or projection parameters.",
+    "'Real figure numbers' means the numbering printed on the publisher page at access time on 2026-11-29. Journals can renumber in corrections; no correction notices were checked.",
+    "Reuse licence for each paper was taken from a creativecommons.org link found in the page HTML (may be a site-wide or related-content link, not necessarily the article statement). Cases cite and paraphrase only; no figure, caption text beyond short paraphrase, or image is copied.",
+    "Licence tail of ColorBrewer LICENCE.txt (Apache appendix) and the full body of SciencePlots LICENSE were not read in full; SPDX metadata supplied by GitHub/PyPI was relied on.",
+    "ColorBrewer Excel master (personal.psu.edu link), Axis Maps NOTICE requirements, and ECMWF/pysteps palette licences inside Color for Geoscience palettes.json were not individually checked.",
+    "Maintenance judgements are snapshots from 2026-11-29 API data (pushed_at/commits/releases); they do not predict future support. GitHub 'pushed_at' can differ from last default-branch commit (ColorBrewer).",
+    "No package was installed or executed; version/licence data come from metadata endpoints, not from running code. Scientific colour maps 9.0.0 contents were not diffed against 8.0.",
+    "Search-surfaced facts (GeoMAP PANGAEA record, JRC Global Surface Water catalogue entry) were used only as corroboration/discovery and are not counted as verified records except where fetched directly.",
+    "Verification count is of records and checks actually performed in this session; it is not a claim of exhaustive coverage of each resource."
+  ]
+}

@@ -1,0 +1,11 @@
+numpy>=1.26,<3
+pandas>=2,<4
+affine>=2.4,<4
+matplotlib>=3.9,<4
+geopandas>=1.0,<2
+pyogrio>=0.9,<1
+shapely>=2.0,<3
+pyproj>=3.6,<4
+rasterio>=1.4,<2
+Pillow>=10,<13
+resvg-py>=0.2,<1

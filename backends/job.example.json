@@ -1,0 +1,24 @@
+{
+  "backend": "qgis",
+  "desktop_requested": false,
+  "software": null,
+  "interpreter": null,
+  "version": null,
+  "qgis_prefix": null,
+  "template": null,
+  "sha256": {
+    "software": null,
+    "interpreter": null,
+    "template": null
+  },
+  "output": null,
+  "layout": "Publication",
+  "map_frame": "Main map",
+  "study_layer": "Study area",
+  "layers": {
+    "Study area": null
+  },
+  "editable_text": {
+    "Unit": "km"
+  }
+}

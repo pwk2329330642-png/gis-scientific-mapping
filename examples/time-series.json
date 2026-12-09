@@ -1,0 +1,77 @@
+{
+  "dataset_notice": "Synthetic training geography; not an observation or authoritative boundary.",
+  "width_mm": 200,
+  "crs": "EPSG:32611",
+  "styles": {
+    "index": {
+      "name": "Canopy cover",
+      "semantics": "graded",
+      "unit": "%",
+      "method": "thresholds",
+      "range": [
+        0,
+        55
+      ],
+      "breaks": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        55
+      ],
+      "candidates": [
+        "viridis",
+        "cividis",
+        "Blues"
+      ],
+      "rationale": "Fixed percentage bins are directly comparable across surveys; true zero is in first bin."
+    }
+  },
+  "layers": {
+    "p0": {
+      "path": "data/survey.gpkg",
+      "kind": "polygon",
+      "style": "index",
+      "field": "t0"
+    },
+    "p1": {
+      "path": "data/survey.gpkg",
+      "kind": "polygon",
+      "style": "index",
+      "field": "t1"
+    },
+    "p2": {
+      "path": "data/survey.gpkg",
+      "kind": "polygon",
+      "style": "index",
+      "field": "t2"
+    }
+  },
+  "panels": [
+    {
+      "layers": [
+        "p0"
+      ],
+      "caption_key": "2015"
+    },
+    {
+      "layers": [
+        "p1"
+      ],
+      "caption_key": "2020"
+    },
+    {
+      "layers": [
+        "p2"
+      ],
+      "caption_key": "2025"
+    }
+  ],
+  "columns": 3,
+  "panel_aspect": 1.12,
+  "case_ids": [
+    "remote-sensing-01-time-series-with-imagery",
+    "land-cover-02-hillshaded-categorical-confidence"
+  ]
+}

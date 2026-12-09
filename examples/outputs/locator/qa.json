@@ -1,0 +1,665 @@
+{
+  "physical_pt": [
+    496.0629921259843,
+    349.89609601545976
+  ],
+  "display_crs": "EPSG:32611",
+  "rotation_deg": 0.0,
+  "legend_boxes_pt": [
+    [
+      156.30649606299212,
+      6.4,
+      221.7564960629921,
+      17.6
+    ],
+    [
+      233.55649606299212,
+      6.4,
+      280.63149606299214,
+      17.6
+    ],
+    [
+      292.4314960629921,
+      6.4,
+      339.75649606299214,
+      17.6
+    ]
+  ],
+  "panels": [
+    {
+      "id": "panel-1",
+      "caption_key": "",
+      "extent": [
+        439765.06293203053,
+        4193021.6413995046,
+        465796.3056074092,
+        4210347.454954548
+      ],
+      "bbox_pt": [
+        28.0,
+        44.0,
+        468.0629921259843,
+        336.89609601545976
+      ],
+      "geodesic_frame_width_m_south_middle_north_page": [
+        26040.925821678098,
+        26040.92583468457,
+        26040.925847703136
+      ],
+      "frame_pt": 1,
+      "graticule": {
+        "bottom": {
+          "axis": "lon",
+          "label": true,
+          "ticks": [
+            [
+              0.34337659525590425,
+              "117°35′W",
+              -117.58333333333333
+            ],
+            [
+              0.6248974505888327,
+              "117°30′W",
+              -117.5
+            ],
+            [
+              0.9064133759839024,
+              "117°25′W",
+              -117.41666666666667
+            ]
+          ]
+        },
+        "top": {
+          "axis": "lon",
+          "label": false,
+          "ticks": [
+            [
+              0.34754504333432124,
+              "117°35′W",
+              -117.58333333333333
+            ],
+            [
+              0.6284704037443589,
+              "117°30′W",
+              -117.5
+            ],
+            [
+              0.9093908352933795,
+              "117°25′W",
+              -117.41666666666667
+            ]
+          ]
+        },
+        "left": {
+          "axis": "lat",
+          "label": true,
+          "ticks": [
+            [
+              0.11078845604242815,
+              "37°54′N",
+              37.9
+            ],
+            [
+              0.3242627212548541,
+              "37°56′N",
+              37.93333333333333
+            ],
+            [
+              0.537738212655313,
+              "37°58′N",
+              37.96666666666667
+            ],
+            [
+              0.7512149306367064,
+              "38°00′N",
+              38.0
+            ]
+          ]
+        },
+        "right": {
+          "axis": "lat",
+          "label": false,
+          "ticks": [
+            [
+              0.1021365757969761,
+              "37°54′N",
+              37.9
+            ],
+            [
+              0.3156004681241029,
+              "37°56′N",
+              37.93333333333333
+            ],
+            [
+              0.5290655772569153,
+              "37°58′N",
+              37.96666666666667
+            ],
+            [
+              0.742531903570125,
+              "38°00′N",
+              38.0
+            ]
+          ]
+        }
+      },
+      "layers": [
+        "area",
+        "river",
+        "sites"
+      ],
+      "source_extents": [
+        [
+          442112.1421896466,
+          4194583.804916763,
+          463449.2263497931,
+          4208785.291437291
+        ],
+        [
+          442700.0,
+          4200190.0,
+          460800.0,
+          4203700.0
+        ],
+        [
+          443500.0,
+          4195900.0,
+          460850.0,
+          4204150.0
+        ]
+      ],
+      "labels": [
+        {
+          "text": "A1",
+          "priority": 3.0,
+          "bbox_pt": [
+            56.83980481183444,
+            252.82696897552813,
+            70.43980481183443,
+            263.42696897552815
+          ],
+          "leader": true
+        },
+        {
+          "text": "东站 B2",
+          "priority": 2.0,
+          "bbox_pt": [
+            395.1447771713512,
+            135.06764249137194,
+            428.49477717135125,
+            146.19889249137196
+          ],
+          "leader": false
+        },
+        {
+          "text": "C3",
+          "priority": 1.0,
+          "bbox_pt": [
+            183.09851203586112,
+            77.35918672963744,
+            196.32351203586114,
+            87.95918672963744
+          ],
+          "leader": false
+        }
+      ],
+      "inset": {
+        "mode": "locator",
+        "placement": "inside",
+        "bbox_pt": [
+          43.68251968503937,
+          55.344079134736035,
+          137.68251968503938,
+          110.63819678179486
+        ],
+        "frame_pt": 0.75,
+        "clearance_pt": 3,
+        "core_intersection_pt2": 0.0,
+        "indicator_extent": [
+          439765.06293203053,
+          4193021.6413995046,
+          465796.3056074092,
+          4210347.454954548
+        ],
+        "extent": [
+          396341.56235155545,
+          4170873.8697945736,
+          506953.00663775497,
+          4235939.425257044
+        ]
+      },
+      "furniture": {
+        "scale": {
+          "placement": "inside",
+          "reference_lonlat": [
+            -117.67277078593325,
+            38.020054580680224
+          ],
+          "bbox_pt": [
+            41.30251968503937,
+            294.8002521748414,
+            178.70251968503936,
+            325.20025217484135
+          ],
+          "metres": 5000,
+          "segment_count": 2,
+          "endpoint_lonlat": [
+            -117.61582995847955,
+            38.020366592556414
+          ],
+          "measured_m": 5000.000000000257,
+          "method": "WGS84 inverse geodesic; horizontal endpoint solved by bisection"
+        },
+        "north": {
+          "placement": "inside",
+          "reference_lonlat": [
+            -117.41574285825963,
+            37.89929051847595
+          ],
+          "bbox_pt": [
+            405.68047244094487,
+            55.05584384061839,
+            451.08047244094485,
+            101.45584384061839
+          ],
+          "clockwise_from_page_up_deg": 0.25538602834305624,
+          "method": "projected WGS84 geodesic initial azimuth 0, 100 m; includes page rotation"
+        }
+      }
+    }
+  ],
+  "shared_furniture": false,
+  "text_boxes_pt": [
+    [
+      "117°35′W",
+      [
+        159.98233193434626,
+        28.799999999999997,
+        198.23233193434626,
+        38.8
+      ]
+    ],
+    [
+      "117°30′W",
+      [
+        283.8692418780211,
+        28.799999999999997,
+        322.1192418780211,
+        38.8
+      ]
+    ],
+    [
+      "117°25′W",
+      [
+        407.6289823384908,
+        28.799999999999997,
+        446.1289823384908,
+        38.8
+      ]
+    ],
+    [
+      "37°54′N",
+      [
+        12.799999999999999,
+        60.57450625840758,
+        22.8,
+        92.32450625840758
+      ]
+    ],
+    [
+      "37°56′N",
+      [
+        12.799999999999999,
+        123.10028513889603,
+        22.8,
+        154.85028513889603
+      ]
+    ],
+    [
+      "37°58′N",
+      [
+        12.799999999999999,
+        185.62642316507225,
+        22.8,
+        217.37642316507225
+      ]
+    ],
+    [
+      "38°00′N",
+      [
+        12.799999999999999,
+        248.15292045201568,
+        22.8,
+        279.9029204520157
+      ]
+    ],
+    [
+      "A1",
+      [
+        58.13980481183444,
+        254.12696897552814,
+        69.13980481183444,
+        262.12696897552814
+      ]
+    ],
+    [
+      "东站 B2",
+      [
+        396.44477717135123,
+        136.36764249137195,
+        427.19477717135123,
+        144.89889249137195
+      ]
+    ],
+    [
+      "C3",
+      [
+        184.39851203586113,
+        78.65918672963744,
+        195.02351203586113,
+        86.65918672963744
+      ]
+    ],
+    [
+      "0",
+      [
+        45.752519685039374,
+        307.50025217484136,
+        50.252519685039374,
+        315.50025217484136
+      ]
+    ],
+    [
+      "2.5",
+      [
+        84.5627445865425,
+        307.50025217484136,
+        95.9377445865425,
+        315.50025217484136
+      ]
+    ],
+    [
+      "5",
+      [
+        130.1854694880456,
+        307.50025217484136,
+        134.8104694880456,
+        315.50025217484136
+      ]
+    ],
+    [
+      "km",
+      [
+        136.4979694880456,
+        299.3002521748414,
+        147.8729694880456,
+        307.3002521748414
+      ]
+    ],
+    [
+      "N",
+      [
+        424.44297244094486,
+        86.75584384061838,
+        432.31797244094486,
+        96.75584384061838
+      ]
+    ],
+    [
+      "Survey area",
+      [
+        175.90649606299212,
+        7.0,
+        221.15649606299212,
+        17.0
+      ]
+    ],
+    [
+      "Stream",
+      [
+        253.15649606299212,
+        7.0,
+        280.0314960629921,
+        17.0
+      ]
+    ],
+    [
+      "Station",
+      [
+        312.0314960629921,
+        7.0,
+        339.1564960629921,
+        17.0
+      ]
+    ]
+  ],
+  "inputs": {
+    "area": {
+      "path": "data/basin.gpkg",
+      "crs": "EPSG:32611",
+      "crs_units": [
+        "metre",
+        "metre"
+      ],
+      "source_bounds": [
+        442112.1421896466,
+        4194583.804916763,
+        463449.2263497931,
+        4208785.291437291
+      ],
+      "nodata": null,
+      "render_grid": null,
+      "field_or_band": null,
+      "source_sha256": {
+        "basin.gpkg": "ad6570b5f0ef9b2733b9c07842a07c9b68f874e291c77354de82a4d039bbe6e3"
+      }
+    },
+    "river": {
+      "path": "data/stream.gpkg",
+      "crs": "EPSG:32611",
+      "crs_units": [
+        "metre",
+        "metre"
+      ],
+      "source_bounds": [
+        442700.0,
+        4200190.0,
+        460800.0,
+        4203700.0
+      ],
+      "nodata": null,
+      "render_grid": null,
+      "field_or_band": null,
+      "source_sha256": {
+        "stream.gpkg": "05f39a9622da365453b71f0838f88bb7f19d29edb90ed09cb7d547e266376c1f"
+      }
+    },
+    "sites": {
+      "path": "data/sites.gpkg",
+      "crs": "EPSG:32611",
+      "crs_units": [
+        "metre",
+        "metre"
+      ],
+      "source_bounds": [
+        443500.0,
+        4195900.0,
+        460850.0,
+        4204150.0
+      ],
+      "nodata": null,
+      "render_grid": null,
+      "field_or_band": null,
+      "source_sha256": {
+        "sites.gpkg": "d56d4cbe2d4d708579b7713853c090d95149e7a7ee62d5af09a416c503d60401"
+      }
+    },
+    "region": {
+      "path": "data/region.gpkg",
+      "crs": "EPSG:32611",
+      "crs_units": [
+        "metre",
+        "metre"
+      ],
+      "source_bounds": [
+        400438.2825103036,
+        4174293.6001587277,
+        502856.2864790068,
+        4232519.69489289
+      ],
+      "nodata": null,
+      "render_grid": null,
+      "field_or_band": null,
+      "source_sha256": {
+        "region.gpkg": "5d62e8777d6e0c916b66bb3c5020651d1473779e872cdf650226bf8d47575ce7"
+      }
+    }
+  },
+  "styles": {
+    "area": {
+      "name": "Survey area",
+      "unit": "",
+      "semantics": "symbol",
+      "rationale": "",
+      "kind": "polygon"
+    },
+    "river": {
+      "name": "Stream",
+      "unit": "",
+      "semantics": "symbol",
+      "rationale": "",
+      "kind": "line"
+    },
+    "site": {
+      "name": "Station",
+      "unit": "",
+      "semantics": "symbol",
+      "rationale": "",
+      "kind": "point"
+    },
+    "context": {
+      "name": "Region",
+      "unit": "",
+      "semantics": "symbol",
+      "rationale": "",
+      "kind": "polygon"
+    }
+  },
+  "fonts": [
+    "C:\\Windows\\Fonts\\times.ttf",
+    "C:\\Windows\\Fonts\\timesbd.ttf",
+    "C:\\Windows\\Fonts\\simsun.ttc"
+  ],
+  "export": {
+    "png_px": [
+      3444,
+      2429
+    ],
+    "png_dpi": [
+      499.99899999999997,
+      499.99899999999997
+    ],
+    "svg_text_nodes": 18,
+    "embedded_raster_dpi": [],
+    "rgb_mean_absolute_error": 1.510746641674477,
+    "preview": "reopened.png: PNG left, independently rendered SVG right",
+    "visual_review": "Inspect preview and full-size originals; automatic agreement is not human approval."
+  },
+  "python": "3.12.8",
+  "environment": {
+    "matplotlib": "3.10.8",
+    "numpy": "2.4.2",
+    "geopandas": "1.2.0",
+    "rasterio": "1.5.1",
+    "pyproj": "3.8.0",
+    "shapely": "2.2.0",
+    "resvg-py": "0.5.0",
+    "Pillow": "12.1.1",
+    "pyogrio": "0.13.0",
+    "pandas": "3.0.1",
+    "affine": "3.0.1"
+  },
+  "config_sha256": "ad88f61ad0ff47e5902fa8b32f3560e6f26d49ae0f54e954e9a205f652dd82a1",
+  "config": {
+    "dataset_notice": "Synthetic training geography; not an observation or authoritative boundary.",
+    "width_mm": 175,
+    "crs": "EPSG:32611",
+    "styles": {
+      "area": {
+        "name": "Survey area",
+        "semantics": "symbol",
+        "color": "#efebd8"
+      },
+      "river": {
+        "name": "Stream",
+        "semantics": "symbol",
+        "color": "#386580",
+        "linewidth": 1.05
+      },
+      "site": {
+        "name": "Station",
+        "semantics": "symbol",
+        "marker": "^",
+        "color": "#953e2f",
+        "size": 5.8
+      },
+      "context": {
+        "name": "Region",
+        "semantics": "symbol",
+        "color": "#dce4df",
+        "legend": false
+      }
+    },
+    "layers": {
+      "area": {
+        "path": "data/basin.gpkg",
+        "kind": "polygon",
+        "style": "area"
+      },
+      "river": {
+        "path": "data/stream.gpkg",
+        "kind": "line",
+        "style": "river"
+      },
+      "sites": {
+        "path": "data/sites.gpkg",
+        "kind": "point",
+        "style": "site",
+        "label": "site",
+        "priority": "rank"
+      },
+      "region": {
+        "path": "data/region.gpkg",
+        "kind": "polygon",
+        "style": "context"
+      }
+    },
+    "panels": [
+      {
+        "layers": [
+          "area",
+          "river",
+          "sites"
+        ],
+        "inset": {
+          "layers": [
+            "region"
+          ],
+          "width_pt": 94
+        }
+      }
+    ],
+    "margin": 0.11,
+    "case_ids": [
+      "geology-02-detail-extract"
+    ]
+  },
+  "case_ids": [
+    "geology-02-detail-extract"
+  ],
+  "outputs_sha256": {
+    "map.png": "329722f9b48631a272247263b800317dd2e5d1e4b090b6387a40fe1fc287e0c7",
+    "map.svg": "de4841d8a59c4bb062520e5a0cbdd54b37a0ad73c3608271e6bedeac3064b2e7",
+    "reopened.png": "79522c1f3b7bcd2950c160763ffcdf4007a742e5101ff859ab3827dbd9847551"
+  }
+}

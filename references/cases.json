@@ -1,0 +1,261 @@
+{
+  "schema_version": "1.0",
+  "accessed_date": "2026-11-29",
+  "purpose": "Verified publication-map cases for the gis-scientific-mapping skill. Each case points to a real figure number in an open-access article and records the design decisions visible from the caption. Cases are decision records for reasoning, not prescriptions or templates; none reproduces a figure.",
+  "evidence_rules": {
+    "caption_only": "In this file, observed statements come from the publisher figure captions. See visual-observations.json for a separate pixel-based inspection of six of these figures; do not infer unsampled colour values, fonts or projection parameters.",
+    "no_copying": "No image, figure file, or verbatim caption block is reproduced. Captions are paraphrased in the 'caption_paraphrase' field.",
+    "decision_language": "'decisions_to_weigh' lists questions and trade-offs a mapmaker could consider for a comparable map; 'resource_links' say what a listed colour resource offers, not what the authors used.",
+    "source_ids": "ids refer to references/sources.json"
+  },
+  "cases": [
+    {
+      "id": "relief-01-global-bedrock-grid",
+      "domain": "relief",
+      "source_id": "paper-gdemm2024",
+      "figure": "Fig. 3",
+      "figure_url": "https://www.nature.com/articles/s41597-024-03920-x#Fig3",
+      "caption_paraphrase": "A 30 arc-second global bedrock elevation grid from the GDEMM2024 merged model, with values in metres.",
+      "observed_from_caption": ["Continuous elevation field in metres at a stated resolution (30 arcsec).", "Bedrock (not surface) variable: the quantity mapped is explicit."],
+      "not_verified": ["Colour ramp, break points, projection, hillshade use, and whether bathymetry and land share a single ramp."],
+      "decisions_to_weigh": [
+        "Land and sea share one signed variable: a zero-anchored diverging scheme, two joined sequential ramps, or a single perceptual ramp each change what readers infer about the coastline.",
+        "Bedrock beneath ice differs from surface elevation: the variable name belongs in the legend title so readers cannot mistake it for ice-surface height.",
+        "Global equirectangular versus an equal-area or polar view changes how large ice-sheet and polar relief appear."
+      ],
+      "resource_links": {
+        "scientific_colour_maps": "Project page (fabiocrameri.ch/colourmaps, read 2026-11-29) describes the suite as perceptually uniform and CVD-friendly; which family suits topography/bathymetry was not verified here.",
+        "color_for_geoscience": "README lists an Elevation group; it removed its own earlier hypsometric palettes (v1.3.0) for non-uniform lightness, which signals that elevation tints are contested."
+      }
+    },
+    {
+      "id": "relief-02-dem-difference",
+      "domain": "relief",
+      "source_id": "paper-gdemm2024",
+      "figure": "Fig. 5",
+      "figure_url": "https://www.nature.com/articles/s41597-024-03920-x#Fig5",
+      "caption_paraphrase": "Difference, in metres, between GDEMM2024 and ETOPO2022 bedrock grids; GDEMM2024 includes GEBCO2022 and GEBCO2023 while ETOPO2022 is based on GEBCO2022.",
+      "observed_from_caption": ["A model-minus-reference difference field in metres.", "The caption explains why the two inputs differ (which GEBCO versions each includes)."],
+      "not_verified": ["Whether the colour scale is symmetric about zero, clipped, or stretched; where the largest differences fall."],
+      "decisions_to_weigh": [
+        "A signed difference invites a diverging ramp with a neutral midpoint at zero; symmetric limits prevent a visually larger positive or negative class from implying bias.",
+        "Heavy-tailed differences may need clipped extremes with open-ended legend labels so most of the area remains readable.",
+        "State the reference grid and sign convention in the title (A minus B) because readers will otherwise guess."
+      ],
+      "resource_links": {
+        "scientific_colour_maps": "Diverging families exist for signed data; Crameri 2020 (Nat. Commun.) discusses choosing class and type of colour map.",
+        "colorbrewer": "Diverging schemes exist but are classed (discrete); suitable when break classes rather than a continuous gradient are wanted."
+      }
+    },
+    {
+      "id": "geology-01-continental-age-map",
+      "domain": "geology",
+      "source_id": "paper-geomap",
+      "figure": "Fig. 1 (legend in Fig. 2)",
+      "figure_url": "https://www.nature.com/articles/s41597-023-02152-9#Fig1",
+      "caption_paraphrase": "Geological map of Antarctica from the GeoMAP dataset, draped over subglacial topography from BedMachine Antarctica; 99,080 polygons are coloured by rock or deposit age using the MAPSYMBOL attribute following the legend in Fig. 2. Many polygons are too small to see at continental scale; source bibliography and faults are in the dataset but not shown.",
+      "observed_from_caption": ["Colour encodes age via a documented attribute (MAPSYMBOL) and a separate legend figure.", "Topographic context is draped beneath the geology.", "The caption openly states what is not shown and that polygons are sub-pixel at this scale."],
+      "not_verified": ["Actual hues, polygon edge/outline treatment, projection (the dataset otherwise mentions EPSG:3031 elsewhere in the article), or how the drape was shaded."],
+      "decisions_to_weigh": [
+        "Following an established chronostratigraphic colour convention aids geologists but is categorical with many classes; check class count against what a reader can discriminate.",
+        "Draping geology on relief adds context but competes with fill colour; transparency or neutral relief reduces interference with hue-coded age.",
+        "At continental scale, stating the sub-pixel limitation in the caption is a candour decision that sets reader expectations for generalisation."
+      ],
+      "resource_links": {
+        "colorbrewer": "Offers qualitative palettes (e.g., Paired, Set3) with limited class counts; many geological age schemes exceed these limits, so conventions rather than ColorBrewer may govern.",
+        "color_for_geoscience": "README lists a multi-hue spectral palette described for discrete geology; its suitability is a maintainer claim, unvalidated here."
+      }
+    },
+    {
+      "id": "geology-02-detail-extract",
+      "domain": "geology",
+      "source_id": "paper-geomap",
+      "figure": "Fig. 5",
+      "figure_url": "https://www.nature.com/articles/s41597-023-02152-9#Fig5",
+      "caption_paraphrase": "Extract from the 350 km Ellsworth Mountains: (a) location diagram and cover-deposit centroid points; (b) enlarged Heritage Range area showing glacial deposit (till) polygons over LIMA satellite imagery with bedrock polygons removed; (c) a regional map where unit polygons are converted to centroid points coloured by geological NAME with the same colours as (b).",
+      "observed_from_caption": ["Multi-scale layout: locator, enlarged detail, regional generalisation.", "Satellite imagery is used as a basemap while a theme layer is selectively removed.", "Polygon-to-point conversion is a stated generalisation step."],
+      "not_verified": ["Frame placement, inset connectors, scale bar/north arrow use, point sizes and colours."],
+      "decisions_to_weigh": [
+        "Converting polygons to centroids keeps small features visible at regional scale but changes what the symbol means (location versus extent); the caption should say so.",
+        "Reusing the same colours across panels (b) and (c) supports cross-scale reading; choose whether colour identity is worth its cost when classes are many.",
+        "Removing a layer over imagery reduces clutter but needs a note so readers do not assume absence of bedrock."
+      ],
+      "resource_links": {
+        "colorbrewer": "Qualitative schemes supply a small set of distinguishable hues; marker shape or size can carry additional classes.",
+        "k_dense_scientific_visualization": "Its general guardrails (preserve raw data, document transformations) apply to the centroid conversion; the skill has no map-specific guidance."
+      }
+    },
+    {
+      "id": "remote-sensing-01-time-series-with-imagery",
+      "domain": "remote sensing",
+      "source_id": "paper-stanimirova-glance",
+      "figure": "Fig. 1",
+      "figure_url": "https://www.nature.com/articles/s41597-023-02798-5#Fig1",
+      "caption_paraphrase": "Continuous Change Detection and Classification (CCDC) model fits for two European pixels converted from forest to grassland and back to forest. Time-series panels show all Landsat SWIR1 observations as points and model fits as lines; high-resolution images illustrate the on-ground change. Imagery attributed to Google, Maxar Technologies.",
+      "observed_from_caption": ["Raw observations (points) and the model (line) are shown together rather than the fit alone.", "A spectral band (SWIR1) is plotted with ground-level imagery as corroboration.", "A third-party imagery credit appears in the caption."],
+      "not_verified": ["Axis scaling, whether band values are reflectance, panel arrangement, colours of segments."],
+      "decisions_to_weigh": [
+        "Showing observations next to the fit lets readers judge the model against data, at the cost of visual density.",
+        "Pairing a plot with high-resolution images adds credibility but introduces a different sensor and date; state dates and licences for any commercial imagery.",
+        "Choice of spectral band for the plot should follow the process being illustrated (here a vegetation/land-cover transition) and be named in the axis label."
+      ],
+      "resource_links": {
+        "scienceplots": "Matplotlib styles suit the time-series panels; a style stack should be tested with the map backend (CHANGES.md notes a Cartopy incompatibility for one font set).",
+        "k_dense_scientific_visualization": "Matches its emphasis on not hiding raw observations; map layout is outside its scope."
+      }
+    },
+    {
+      "id": "remote-sensing-02-ndvi-backdrop-for-sample-locations",
+      "domain": "remote sensing",
+      "source_id": "paper-dynamic-world",
+      "figure": "Fig. 7",
+      "figure_url": "https://www.nature.com/articles/s41597-022-01307-4#Fig7",
+      "caption_paraphrase": "409 annotated Sentinel-2 tile centres in the test dataset shown as white points over a 2019 MODIS NDVI composite to show the global distribution of vegetated areas.",
+      "observed_from_caption": ["Point locations are overlaid on a remote-sensing derived context layer (MODIS NDVI composite).", "White point colour is stated, implying a deliberate contrast against a darker or coloured background.", "The year of the composite (2019) is stated."],
+      "not_verified": ["NDVI ramp, point size/halo, projection."],
+      "decisions_to_weigh": [
+        "A context raster that is itself a continuous ramp can overpower sparse points; muted background ramps preserve point legibility.",
+        "State the compositing period and sensor of the backdrop so it is not read as the study's data.",
+        "Neutral point colour keeps hue available for the background layer, but white may fail on bright backgrounds; consider outlines."
+      ],
+      "resource_links": {
+        "scientific_colour_maps": "Sequential families are available for vegetation index backdrops; Crameri 2020 discusses lightness-ordered colour for faithful reading.",
+        "color_for_geoscience": "README mentions a Vegetation group and removed its own 'NDVI Green' (red-green issue), recommending Crameri Broc for NDVI anomaly; maintainer judgement, not independently verified."
+      }
+    },
+    {
+      "id": "hydrology-01-runoff-and-discharge",
+      "domain": "hydrology",
+      "source_id": "paper-hydroatlas",
+      "figure": "Fig. 2",
+      "figure_url": "https://www.nature.com/articles/s41597-019-0300-6#Fig2",
+      "caption_paraphrase": "Example attributes of HydroATLAS: top panel shows land surface runoff per sub-basin (BasinATLAS level 10); bottom panel shows natural discharge per river reach (RiverATLAS).",
+      "observed_from_caption": ["Two different geometries (polygon sub-basins and line river reaches) carry two different variables in separate panels.", "The subdivision level (level 10) is stated."],
+      "not_verified": ["Classification method (quantiles, log), colour ramp, line-width scaling for discharge, map extent."],
+      "decisions_to_weigh": [
+        "Polygon aggregates can hide within-basin variation (a modifiable areal unit problem); state the unit and level.",
+        "Discharge spans orders of magnitude, so a log or classed scheme and line width in addition to colour are options to compare against a linear ramp.",
+        "Separate panels avoid overprinting polygon fill with line colour, at the cost of reading the two fields together."
+      ],
+      "resource_links": {
+        "colorbrewer": "Sequential classed schemes (e.g., blues/greens families) were designed for choropleths and suit sub-basin polygons when quantile/class breaks are used.",
+        "scientific_colour_maps": "Continuous perceptual ramps are an alternative for line or raster rendering."
+      }
+    },
+    {
+      "id": "hydrology-02-spatial-units",
+      "domain": "hydrology",
+      "source_id": "paper-hydroatlas",
+      "figure": "Fig. 5",
+      "figure_url": "https://www.nature.com/articles/s41597-019-0300-6#Fig5",
+      "caption_paraphrase": "Aggregation units used to extract HydroATLAS attributes: (a) pixel flow directions with the derived river network (red lines) and sub-basins; (b) sub-basins; (c) sub-basin pour points; (d) reach catchments; (e) river reaches; (f) reach pour points. Zones are identified by different solid colours, with light background colours for context.",
+      "observed_from_caption": ["A six-panel explanatory layout, with lettered panels.", "Categorical identification of individual zones by arbitrary solid colours; river network in red lines in panel (a).", "Light background colours reserved for context."],
+      "not_verified": ["Specific colours, whether panels share extent and scale, scale-bar presence."],
+      "decisions_to_weigh": [
+        "Arbitrary categorical colours show unit identity but carry no magnitude; adjacent zones need discriminable colours, a graph-colouring problem for map units.",
+        "Using the same geographic extent across panels aids comparison of unit types.",
+        "A red line on varied backgrounds is a contrast decision: test against both zone fills and context colours and consider colour-vision deficiency."
+      ],
+      "resource_links": {
+        "colorbrewer": "Qualitative palettes (Set1/Set2/Paired/etc.) provide categorical hues with documented limits on class count.",
+        "scientific_colour_maps": "Ordered (sequential) ramps would imply a false ranking for arbitrary zone identities; whether the suite's categorical variants fit was not verified in this session."
+      }
+    },
+    {
+      "id": "land-cover-01-training-distribution-and-density-bias",
+      "domain": "land cover",
+      "source_id": "paper-stanimirova-glance",
+      "figure": "Fig. 5",
+      "figure_url": "https://www.nature.com/articles/s41597-023-02798-5#Fig5",
+      "caption_paraphrase": "Global spatial distribution of GLanCE training units for (a) Level 1 and (b) Level 2 land cover. The caption warns that unit density is lower in Africa and Asia so the Developed class in (a) looks visually overrepresented.",
+      "observed_from_caption": ["Two class hierarchies (Level 1 and Level 2) mapped side by side.", "The authors state a perceptual artefact: sparse sampling plus symbol size makes one class seem larger than its share.", "The data map is of samples, not of land cover itself."],
+      "not_verified": ["Symbol sizes, class colours, projection, whether Level 2 uses shades of Level 1 hues."],
+      "decisions_to_weigh": [
+        "Point maps of samples over a large extent suffer overplotting and visual weight bias; binning, transparency or a companion count chart (cf. Fig. 3 and Fig. 4 in the same paper) can disclose true proportions.",
+        "A hierarchical legend can use hue for Level 1 and lightness/saturation steps for Level 2; weigh against crowding.",
+        "A caption caveat that names the exact artefact is stronger than leaving the reader to discover it."
+      ],
+      "resource_links": {
+        "colorbrewer": "Qualitative schemes cover limited class counts; Level 2 classes may need symbol shape or sub-palettes.",
+        "color_for_geoscience": "Palette index flags CVD safety per palette using its own metadata; self-computed, so test independently."
+      }
+    },
+    {
+      "id": "land-cover-02-hillshaded-categorical-confidence",
+      "domain": "land cover",
+      "source_id": "paper-dynamic-world",
+      "figure": "Fig. 6 (panels a and b)",
+      "figure_url": "https://www.nature.com/articles/s41597-022-01307-4#Fig6",
+      "caption_paraphrase": "Sentinel-2 RGB imagery and the matching Dynamic World near-real-time labels for April 2021. Panel (a) shows a Brazil scene with labels; panel (b), a zoomed Poland scene, applies a hillshade to the top-1 confidence class over the categorical labels, revealing features not normally visible in discrete land-cover maps. Image IDs and centroid coordinates are given.",
+      "observed_from_caption": ["Image beside classification, so readers can inspect the product against the source.", "Panel (b) encodes model confidence as relief shading on a categorical map.", "Reproducibility: Earth Engine image IDs are printed in the caption."],
+      "not_verified": ["Class colour assignments, hillshade parameters, scale bars, whether both panels share a legend."],
+      "decisions_to_weigh": [
+        "Shading categorical fills with an uncertainty surface adds a second variable without a second legend but risks being read as terrain; label it explicitly.",
+        "Side-by-side RGB and class maps help assess errors; spatially registered panels with identical extent make that comparison trustworthy.",
+        "Printing identifiers makes the figure auditable; weigh caption length against reproducibility."
+      ],
+      "resource_links": {
+        "colorbrewer": "Qualitative palettes for classes; the hillshade channel is independent of palette choice.",
+        "k_dense_scientific_visualization": "Its guidance on uncertainty and missing-data displays is relevant in principle; verified only at the SKILL.md description level."
+      }
+    },
+    {
+      "id": "temporal-01-cropland-change-proportions",
+      "domain": "temporal comparison",
+      "source_id": "paper-potapov-cropland",
+      "figure": "Fig. 3",
+      "figure_url": "https://www.nature.com/articles/s43016-021-00429-z",
+      "caption_paraphrase": "Global cropland extent and change, 2000-2019: for each 0.025 degree grid cell the map shows the proportion of stable cropland, cropland expansion and cropland reduction. The underlying time series has 0.00025 degree pixels (about 30 m at the equator). Country boundaries come from GADM.",
+      "observed_from_caption": ["Change is expressed as three proportions per aggregated cell rather than as raw 30 m pixels.", "Aggregation scale is stated (0.025 degree) together with native resolution.", "Boundary data source (GADM) is credited."],
+      "not_verified": ["Encoding of three proportions (e.g., composite colour), legend design, equal-area or not; licence of this article."],
+      "decisions_to_weigh": [
+        "Aggregating 30 m data to 0.025 degree grid cells makes a global map legible but hides local patterns; state both resolutions.",
+        "Encoding three parts-of-a-whole in one map needs an explicit legend design (e.g., ternary-style or multiple panels); compare against small multiples for expansion and reduction.",
+        "Interval choice (2000-2019 span) frames the story; unequal sub-intervals can mislead."
+      ],
+      "resource_links": {
+        "scientific_colour_maps": "Diverging families support gain/loss framing; perceptual-uniform ordering is addressed in Crameri 2020.",
+        "colorbrewer": "Diverging and sequential classed schemes support binned change maps."
+      }
+    },
+    {
+      "id": "temporal-02-surface-water-transition-exemplars",
+      "domain": "temporal comparison / hydrology",
+      "source_id": "paper-surface-water-transitions",
+      "figure": "Fig. 1",
+      "figure_url": "https://www.nature.com/articles/s41597-025-06013-5#Fig1",
+      "caption_paraphrase": "A global perspective on the timing of surface water transitions (water advance or recession events), with eight lettered examples: (a) drying of Lake Burdur, (b) flood-based agricultural expansion in China, (c) a floodplain in China, (d) small reservoirs in deforested Amazonia, (e) Amazon River meandering, (f) the lake behind the Tres Irmaos dam in Brazil, (g) artificial islands in Dubai, (h) the Ganges delta in Bangladesh.",
+      "observed_from_caption": ["A global overview paired with eight named place examples spanning natural and engineered change.", "Each panel is identified by a place and a process, giving readers a narrative label.", "Transition timing at annual resolution is the mapped variable (1984-2022 per the dataset title)."],
+      "not_verified": ["Colour encoding of transition year, whether panels share one scale, panel extents and scale bars."],
+      "decisions_to_weigh": [
+        "Mapping year of change as a sequential or cyclic-free ramp needs an explicit legend for direction (advance versus recession); two-hue designs separate them but add classes.",
+        "Exemplar panels help interpretation but are selected cases; say how they were chosen.",
+        "Panels with common colour scale permit comparison of timing between regions; independent scales do not."
+      ],
+      "resource_links": {
+        "scientific_colour_maps": "Sequential perceptual ramps suit year-valued rasters; Crameri 2020 Fig. 2 (read) shows CVD and greyscale tests that can inform checks.",
+        "colorbrewer": "Classed sequential/diverging options for decade-bin timing."
+      }
+    }
+  ],
+  "coverage": {
+    "relief": 2,
+    "geology": 2,
+    "remote_sensing": 2,
+    "hydrology": 2,
+    "land_cover": 2,
+    "temporal_comparison": 2,
+    "total_cases": 12,
+    "distinct_articles": 7
+  },
+  "verification": {
+    "cases_with_real_figure_number_checked_against_publisher_html": 12,
+    "figure_numbers_confirmed": ["GDEMM2024 Fig. 3", "GDEMM2024 Fig. 5", "GeoMAP Fig. 1", "GeoMAP Fig. 2 (legend, referenced from Fig. 1)", "GeoMAP Fig. 5", "GLanCE Fig. 1", "Dynamic World Fig. 7", "HydroATLAS Fig. 2", "HydroATLAS Fig. 5", "GLanCE Fig. 5", "Dynamic World Fig. 6", "Potapov Fig. 3", "Surface Water Transitions Fig. 1"],
+    "limitations": [
+      "Caption-only evidence; colour, projection and layout details are unverified by design and flagged per case.",
+      "The temporal-01 case's Fig. 3 URL has no #Fig anchor because the Nature Food figure block was read by caption only; the article URL is live.",
+      "Article reuse licences were not confirmed for Potapov et al.; this file reproduces no figure content.",
+      "Case selection is purposive across the six requested domains, not a survey; two cases per domain."
+    ]
+  }
+}

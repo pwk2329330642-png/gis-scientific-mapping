@@ -1,0 +1,74 @@
+{
+  "dataset_notice": "Synthetic training geography; not an observation or authoritative boundary.",
+  "width_mm": 175,
+  "crs": "EPSG:32611",
+  "styles": {
+    "area": {
+      "name": "Survey area",
+      "semantics": "symbol",
+      "color": "#efebd8"
+    },
+    "river": {
+      "name": "Stream",
+      "semantics": "symbol",
+      "color": "#386580",
+      "linewidth": 1.05
+    },
+    "site": {
+      "name": "Station",
+      "semantics": "symbol",
+      "marker": "^",
+      "color": "#953e2f",
+      "size": 5.8
+    },
+    "context": {
+      "name": "Region",
+      "semantics": "symbol",
+      "color": "#dce4df",
+      "legend": false
+    }
+  },
+  "layers": {
+    "area": {
+      "path": "data/basin.gpkg",
+      "kind": "polygon",
+      "style": "area"
+    },
+    "river": {
+      "path": "data/stream.gpkg",
+      "kind": "line",
+      "style": "river"
+    },
+    "sites": {
+      "path": "data/sites.gpkg",
+      "kind": "point",
+      "style": "site",
+      "label": "site",
+      "priority": "rank"
+    },
+    "region": {
+      "path": "data/region.gpkg",
+      "kind": "polygon",
+      "style": "context"
+    }
+  },
+  "panels": [
+    {
+      "layers": [
+        "area",
+        "river",
+        "sites"
+      ],
+      "inset": {
+        "layers": [
+          "region"
+        ],
+        "width_pt": 94
+      }
+    }
+  ],
+  "margin": 0.11,
+  "case_ids": [
+    "geology-02-detail-extract"
+  ]
+}

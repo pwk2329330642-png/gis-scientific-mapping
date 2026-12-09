@@ -1,0 +1,110 @@
+{
+  "dataset_notice": "Synthetic training geography; not an observation or authoritative boundary.",
+  "width_mm": 182,
+  "crs": "EPSG:32611",
+  "styles": {
+    "unit": {
+      "name": "Mapped unit",
+      "semantics": "categorical",
+      "categories": [
+        "K",
+        "J",
+        "Q"
+      ],
+      "names": {
+        "K": "Sandstone",
+        "J": "Shale",
+        "Q": "Alluvium"
+      },
+      "hatches": {
+        "K": "//",
+        "J": "..",
+        "Q": ""
+      },
+      "candidates": [
+        "Set2",
+        "Paired"
+      ],
+      "rationale": "Nominal units; redundant texture for grayscale."
+    },
+    "change": {
+      "name": "Level anomaly",
+      "semantics": "diverging",
+      "unit": "m",
+      "center": 0,
+      "range": [
+        -6,
+        6
+      ],
+      "candidates": [
+        "BrBG",
+        "PuOr"
+      ],
+      "rationale": "Anomalies change sign at zero; identical symmetric scale."
+    },
+    "stream": {
+      "name": "Stream",
+      "semantics": "symbol",
+      "color": "#304e61",
+      "linewidth": 1.2
+    }
+  },
+  "layers": {
+    "units": {
+      "path": "data/survey.gpkg",
+      "kind": "polygon",
+      "style": "unit",
+      "field": "unit"
+    },
+    "d1": {
+      "path": "data/survey.gpkg",
+      "kind": "polygon",
+      "style": "change",
+      "field": "first"
+    },
+    "d2": {
+      "path": "data/survey.gpkg",
+      "kind": "polygon",
+      "style": "change",
+      "field": "last"
+    },
+    "stream": {
+      "path": "data/stream.gpkg",
+      "kind": "line",
+      "style": "stream"
+    }
+  },
+  "panels": [
+    {
+      "layers": [
+        "units"
+      ],
+      "caption_key": "Lithology"
+    },
+    {
+      "layers": [
+        "units",
+        "stream"
+      ],
+      "caption_key": "Lithology and drainage"
+    },
+    {
+      "layers": [
+        "d1"
+      ],
+      "caption_key": "Initial anomaly"
+    },
+    {
+      "layers": [
+        "d2"
+      ],
+      "caption_key": "Final anomaly"
+    }
+  ],
+  "columns": 2,
+  "panel_aspect": 1.48,
+  "case_ids": [
+    "geology-02-detail-extract",
+    "hydrology-01-runoff-and-discharge"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "dataset_notice": "Synthetic training geography; not an observation or authoritative boundary.",
+  "width_mm": 170,
+  "crs": "EPSG:32611",
+  "styles": {
+    "elev": {
+      "name": "Elevation",
+      "semantics": "graded",
+      "unit": "m",
+      "method": "equal",
+      "classes": 5,
+      "range": [
+        200,
+        1200
+      ],
+      "candidates": [
+        "cividis",
+        "viridis",
+        "Blues"
+      ],
+      "rationale": "Ordered physical elevation; equal height increments and restrained multidirectional relief."
+    }
+  },
+  "layers": {
+    "dem": {
+      "path": "data/relief.tif",
+      "kind": "raster",
+      "style": "elev",
+      "hillshade": "multi",
+      "contours": [
+        400,
+        600,
+        800,
+        1000
+      ],
+      "nodata_exterior": "transparent"
+    }
+  },
+  "panels": [
+    {
+      "layers": [
+        "dem"
+      ]
+    }
+  ],
+  "case_ids": [
+    "relief-01-global-bedrock-grid"
+  ],
+  "reference_decisions": {
+    "source": "development brief, figures 1-2 (layout evidence only)",
+    "retain": "Subtle relief, independent geographic frame and vector wings; no borrowed pixels.",
+    "change": "Use the synthetic DEM's actual bounds and a new quantitative palette."
+  }
+}
